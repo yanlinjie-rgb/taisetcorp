@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TAISET · Back Office</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="assets/admin.css">
+</head>
+<body>
+
+<header class="ahdr">
+  <div class="wrap">
+    <div class="brand">
+      <img src="assets/taiset-logo.png" alt="TAISET">
+      <span>BACK OFFICE</span>
+    </div>
+    <div class="hr">
+      <span id="conn" class="pill">—</span>
+      <button id="logout" class="btn sm o" hidden>Sign out</button>
+    </div>
+  </div>
+</header>
+
+<!-- login -->
+<section id="login" class="login">
+  <div class="wrap">
+    <div class="logbox">
+      <span class="mono">TAISET · ADMIN</span>
+      <h1>Back office</h1>
+      <p>Enter the admin key (set as <code>ADMIN_KEY</code> on the Worker).</p>
+      <div class="row">
+        <input id="key" type="password" placeholder="Admin key" autocomplete="off">
+        <button id="enter" class="btn">Sign in</button>
+      </div>
+      <div class="row2">
+        <label>API base</label>
+        <input id="apibase" type="text" placeholder="https://api.taisetcorp.com" value="">
+      </div>
+      <p id="lerr" class="err" hidden></p>
+    </div>
+  </div>
+</section>
+
+<!-- app -->
+<section id="app" hidden>
+  <div class="wrap">
+
+    <div class="stats">
+      <div class="st"><b id="s-prod">—</b><span>Products</span></div>
+      <div class="st"><b id="s-inq">—</b><span>Inquiries total</span></div>
+      <div class="st"><b id="s-new">—</b><span>New inquiries</span></div>
+      <div class="st"><b id="s-hit">—</b><span>Hits total</span></div>
+      <div class="st"><b id="s-today">—</b><span>Hits today</span></div>
+    </div>
+
+    <nav class="tabs">
+      <button data-tab="products" class="on">Products</button>
+      <button data-tab="inquiries">Inquiries <i id="badge-new" hidden>0</i></button>
+      <button data-tab="traffic">Traffic</button>
+    </nav>
+
+    <!-- products -->
+    <div class="panel" id="tab-products">
+      <div class="bar">
+        <input id="pq" type="search" placeholder="Search model / package / frequency…">
+        <select id="pcat">
+          <option value="">All categories</option>
+          <option value="passive">Quartz Crystal Units</option>
+          <option value="active">Clock Oscillators</option>
+          <option value="tcxo">TCXO</option>
+        </select>
+        <span class="sp"></span>
+        <button id="pnew" class="btn sm">+ New product</button>
+      </div>
+      <div class="tw">
+        <table class="t">
+          <thead>
+            <tr>
+              <th style="width:56px"></th>
+              <th>Model</th><th>Category</th><th>Package</th><th>Frequency</th>
+              <th>Tol.</th><th>Temp.</th><th>Price</th><th>Status</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="pbody"></tbody>
+        </table>
+      </div>
+      <div class="pager">
+        <button id="pprev">← Prev</button>
+        <span id="pinfo">—</span>
+        <button id="pnext">Next →</button>
+      </div>
+    </div>
+
+    <!-- inquiries -->
+    <div class="panel" id="tab-inquiries" hidden>
+      <div class="tw">
+        <table class="t">
+          <thead>
+            <tr><th>Time</th><th>Company / Contact</th><th>Email</th><th>Requirement</th><th>Status</th><th></th></tr>
+          </thead>
+          <tbody id="ibody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- traffic -->
+    <div class="panel" id="tab-traffic" hidden>
+      <div class="tw">
+        <table class="t">
+          <thead>
+            <tr><th>Time</th><th>Page</th><th>Ref</th><th>Country</th><th>IP</th><th>Stay</th></tr>
+          </thead>
+          <tbody id="hbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- product editor -->
+<div id="modal" class="modal" hidden>
+  <div class="sheet">
+    <div class="mhd">
+      <h3 id="mtitle">Edit product</h3>
+      <button id="mclose" class="x">×</button>
+    </div>
+    <div class="mbody">
+      <div class="fg"><label>Model *</label><input id="f-m" type="text"></div>
+      <div class="fg"><label>Category</label>
+        <select id="f-c">
+          <option value="passive">Quartz Crystal Units</option>
+          <option value="active">Clock Oscillators</option>
+          <option value="tcxo">TCXO</option>
+        </select>
+      </div>
+      <div class="fg"><label>Package</label><input id="f-p" type="text"></div>
+      <div class="fg"><label>Mounting type</label><input id="f-t" type="text" placeholder="貼片晶振 / 直插晶振"></div>
+      <div class="fg"><label>Frequency (display)</label><input id="f-f" type="text" placeholder="24MHz"></div>
+      <div class="fg"><label>Frequency (MHz numeric)</label><input id="f-fm" type="number" step="any"></div>
+      <div class="fg"><label>Tolerance ±ppm</label><input id="f-tol" type="number" step="any"></div>
+      <div class="fg"><label>Load capacitance pF</label><input id="f-cl" type="number" step="any"></div>
+      <div class="fg"><label>Stability ±ppm</label><input id="f-sta" type="number" step="any"></div>
+      <div class="fg"><label>ESR Ω</label><input id="f-esr" type="number" step="any"></div>
+      <div class="fg"><label>Temp min °C</label><input id="f-tmin" type="number"></div>
+      <div class="fg"><label>Temp max °C</label><input id="f-tmax" type="number"></div>
+      <div class="fg"><label>Supply voltage</label><input id="f-vdd" type="text" placeholder="3.3V"></div>
+      <div class="fg"><label>Price</label><input id="f-price" type="text" placeholder="leave empty = ask"></div>
+      <div class="fg"><label>Image path</label><input id="f-img" type="text" placeholder="assets/pkg/SMD3225-4P.png"></div>
+      <div class="fg"><label>Status</label>
+        <select id="f-active"><option value="1">Active</option><option value="0">Hidden</option></select>
+      </div>
+      <div class="fg full"><label>Description</label><textarea id="f-d" rows="3"></textarea></div>
+    </div>
+    <div class="mft">
+      <span id="merr" class="err" hidden></span>
+      <span class="sp"></span>
+      <button id="mcancel" class="btn sm o">Cancel</button>
+      <button id="msave" class="btn sm">Save</button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/admin.js"></script>
+</body>
+</html>
