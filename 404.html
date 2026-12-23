@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 — Page not found | TAISET</title>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+body{display:flex;flex-direction:column;min-height:100vh}
+.err{flex:1;display:flex;align-items:center}
+.err-grid{display:grid;grid-template-columns:repeat(12,1fr);border-left:1px solid var(--g2)}
+.err-grid > div{border-right:1px solid var(--g2);border-bottom:1px solid var(--g2);padding:28px 26px 40px}
+.err-num{grid-column:span 5;font-size:150px;font-weight:700;letter-spacing:-.06em;line-height:.9;color:var(--red)}
+.err-copy{grid-column:span 7;padding-top:34px}
+.err-copy h1{font-size:36px;line-height:1.1;letter-spacing:-.035em;font-weight:700;margin-bottom:14px}
+.err-copy p{font-size:14px;color:var(--g4);line-height:1.85;max-width:30em;margin-bottom:24px}
+@media(max-width:768px){
+  .err-num,.err-copy{grid-column:span 12}
+  .err-num{font-size:88px;padding-bottom:10px}
+  .err-copy{padding-top:6px}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a href="index.html" class="brand">
+      <img src="assets/taiset-logo.png" alt="TAISET">
+      <div class="sep"></div>
+      <div class="bt" data-en="Frequency Control<br>Components" data-zh="頻率控制元件<br>製造商">Frequency Control<br>Components</div>
+    </a>
+    <div class="hdr-right">
+      <nav class="nav">
+        <a href="products.html" data-en="Products" data-zh="產品">Products</a>
+        <a href="applications.html" data-en="Applications" data-zh="應用">Applications</a>
+        <a href="technology.html" data-en="Technology" data-zh="技術">Technology</a>
+        <a href="quality.html" data-en="Quality" data-zh="品質">Quality</a>
+        <a href="about.html" data-en="About" data-zh="關於">About</a>
+        <a href="contact.html" data-en="Contact" data-zh="聯絡">Contact</a>
+      </nav>
+      <a href="contact.html" class="hdr-cta" data-en="Get Quote" data-zh="詢價">Get Quote</a>
+    </div>
+  </div>
+</header>
+
+<main class="err">
+  <div class="wrap">
+    <div class="err-grid">
+      <div class="err-num">404</div>
+      <div class="err-copy">
+        <h1 data-en="This page is not on the board." data-zh="這個頁面不在電路板上。">This page is not on the board.</h1>
+        <p data-en="The page you requested does not exist or has been moved. Use the product finder or go back to the homepage." data-zh="您請求的頁面不存在或已被移動。請使用產品篩選器，或返回首頁。">The page you requested does not exist or has been moved. Use the product finder or go back to the homepage.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a href="index.html" class="btn" data-en="Back to Home" data-zh="返回首頁">Back to Home</a>
+          <a href="category.html" class="btn o" data-en="Product Finder" data-zh="產品篩選器">Product Finder</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fb" style="border-top:0;padding-top:0">
+      <span data-en="© 2026 TAISET Technology Co., Ltd." data-zh="© 2026 太思科技股份有限公司">© 2026 TAISET Technology Co., Ltd.</span>
+      <span>www.taisetcorp.com</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>
