@@ -250,7 +250,7 @@ export default {
         const inq = (await env.DB.prepare('SELECT COUNT(*) AS n FROM inquiries').first()).n;
         const inqNew = (await env.DB.prepare("SELECT COUNT(*) AS n FROM inquiries WHERE status = 'new'").first()).n;
         const prod = (await env.DB.prepare('SELECT COUNT(*) AS n FROM products').first()).n;
-        return json({ hits: { total, today }, inquiries: { total, new: inqNew }, products: prod });
+        return json({ hits: { total, today }, inquiries: { total: inq, new: inqNew }, products: prod });
       }
 
       if (p === '/api/settings' && m === 'PUT') {
