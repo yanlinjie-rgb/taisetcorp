@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product Finder — TAISET Quartz Crystals &amp; Oscillators</title>
+<meta name="description" content="Search TAISET quartz crystals, oscillators and TCXOs by package, frequency, tolerance, load capacitance and operating temperature.">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/catalog.css?v=7">
+</head>
+<body>
+
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a href="index.html" class="brand">
+      <img src="assets/taiset-logo.png" alt="TAISET">
+      <div class="sep"></div>
+      <div class="bt" data-en="Frequency Control<br>Components" data-zh="頻率控制元件<br>製造商">Frequency Control<br>Components</div>
+    </a>
+    <div class="hdr-right">
+      <nav class="nav">
+        <a href="products.html" class="on" data-en="Products" data-zh="產品">Products</a>
+        <a href="applications.html" data-en="Applications" data-zh="應用">Applications</a>
+        <a href="technology.html" data-en="Technology" data-zh="技術">Technology</a>
+        <a href="quality.html" data-en="Quality" data-zh="品質">Quality</a>
+        <a href="about.html" data-en="About" data-zh="關於">About</a>
+        <a href="contact.html" data-en="Contact" data-zh="聯絡">Contact</a>
+      </nav>
+      <div class="lang">
+        <button class="langbtn on" data-lang="en" onclick="setLang('en')">EN</button>
+        <button class="langbtn" data-lang="zh" onclick="setLang('zh')">繁</button>
+      </div>
+      <button class="burger" aria-label="menu"><span></span><span></span><span></span></button>
+      <a href="contact.html" class="hdr-cta" data-en="Get Quote" data-zh="詢價">Get Quote</a>
+    </div>
+  </div>
+</header>
+
+<div class="cr">
+  <div class="wrap">
+    <a href="index.html" data-en="Home" data-zh="首頁">Home</a><i>/</i>
+    <a href="products.html" data-en="Products" data-zh="產品">Products</a><i>/</i>
+    <span id="fcrumb" data-en="Product Finder" data-zh="產品篩選器">Product Finder</span>
+  </div>
+</div>
+
+<div class="phead">
+  <div class="wrap">
+    <div class="phead-in">
+      <div class="idx">01</div>
+      <div class="tt">
+        <h1 id="ftitle">Product Finder</h1>
+        <p id="fsub" data-en="Filter the catalog by package, frequency, tolerance, load capacitance or operating temperature."
+           data-zh="依封裝、頻率、常溫頻差、負載電容或工作溫度篩選。">Filter the catalog by package, frequency, tolerance, load capacitance or operating temperature.</p>
+      </div>
+      <div class="sd">
+        <b data-en="Tip" data-zh="提示">Tip</b>
+        <span data-en="Click any part number for full specifications, related parts and sample requests." data-zh="點擊任一料號可查看完整規格、相關料號與樣品申請。">Click any part number for full specifications, related parts and sample requests.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap" style="padding-top:26px;padding-bottom:0">
+  <div class="fwrap" id="finder">
+    <aside class="fpanel" id="fpanel">
+      <h4>
+        <span data-en="Filter" data-zh="篩選">Filter</span>
+        <button id="freset" data-en="Reset all" data-zh="全部清除">Reset all</button>
+      </h4>
+      <div id="fgroups"></div>
+    </aside>
+
+    <div class="fmain">
+      <div class="fbar">
+        <div><span id="fcount">—</span></div>
+        <div class="r">
+          <input id="fsearch" class="fsearch" type="search" placeholder="Search model…" data-ph-en="Search model…" data-ph-zh="搜尋型號…">
+          <select id="fsort">
+            <option value="def" data-en="Recommended order" data-zh="推薦排序">Recommended order</option>
+            <option value="fm" data-en="Frequency (low → high)" data-zh="頻率（低→高）">Frequency (low → high)</option>
+            <option value="pkg" data-en="Package" data-zh="封裝">Package</option>
+            <option value="tol" data-en="Tolerance (tightest)" data-zh="頻差（最緊）">Tolerance (tightest)</option>
+            <option value="tmax" data-en="Temperature (highest)" data-zh="溫度（最高）">Temperature (highest)</option>
+          </select>
+        </div>
+      </div>
+      <div class="chips" id="fchips" style="display:none"></div>
+
+      <div class="tw" style="border-left:0">
+        <table class="t compact" id="ptable">
+          <thead><tr>
+            <th style="width:58px"></th>
+            <th data-en="Model" data-zh="型號">Model</th>
+            <th data-en="Package" data-zh="封裝">Package</th>
+            <th data-en="Frequency" data-zh="頻率">Frequency</th>
+            <th data-en="Tolerance" data-zh="常溫頻差">Tolerance</th>
+            <th data-en="Load cap." data-zh="負載電容">Load cap.</th>
+            <th data-en="ESR" data-zh="ESR">ESR</th>
+            <th data-en="Temp. range" data-zh="工作溫度">Temp. range</th>
+          </tr></thead>
+          <tbody id="fbody"></tbody>
+        </table>
+      </div>
+      <div class="pager" id="fpager"></div>
+    </div>
+  </div>
+</div>
+
+<div class="band" style="margin-top:40px">
+  <div class="wrap band-in">
+    <div class="l">
+      <h2 data-en="Need a part that is not listed?" data-zh="找不到需要的料號？">Need a part that is not listed?</h2>
+      <p data-en="Custom frequency, load capacitance and extended temperature ranges from 3,000 pieces. Send the specification and we will quote a custom cut within three working days." data-zh="客製頻率、負載電容與延伸溫度範圍，3,000 顆起。提供規格，我們將於三個工作天內報價客製切割。">Custom frequency, load capacitance and extended temperature ranges from 3,000 pieces. Send the specification and we will quote a custom cut within three working days.</p>
+      <a href="contact.html" class="btn wt" data-en="Request Custom Quote" data-zh="客製報價">Request Custom Quote</a>
+    </div>
+    <div class="r">
+      <div class="certl">
+        <div><b>&plusmn;5 ppm</b><span data-en="Tightest tolerance" data-zh="最緊頻差">Tightest tolerance</span></div>
+        <div><b>48 h</b><span data-en="Sample dispatch" data-zh="樣品出貨">Sample dispatch</span></div>
+        <div><b>14 d</b><span data-en="Standard lead time" data-zh="標準交期">Standard lead time</span></div>
+        <div><b>3 d</b><span data-en="Custom quotation" data-zh="客製報價">Custom quotation</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div class="c1">
+        <img src="assets/taiset-logo.png" alt="TAISET">
+        <p data-en="TAISET Technology Co., Ltd. Quartz crystals, oscillators and frequency control components, manufactured in Taoyuan, Taiwan." data-zh="太思科技股份有限公司。於台灣桃園製造石英晶體、振盪器與頻率控制元件。">TAISET Technology Co., Ltd. Quartz crystals, oscillators and frequency control components, manufactured in Taoyuan, Taiwan.</p>
+      </div>
+      <div class="c2">
+        <h5 data-en="Products" data-zh="產品">Products</h5>
+        <ul>
+          <li><a href="category.html?cat=passive" data-en="Crystal Units" data-zh="石英晶體">Crystal Units</a></li>
+          <li><a href="category.html?cat=active" data-en="Oscillators" data-zh="振盪器">Oscillators</a></li>
+          <li><a href="category.html?cat=tcxo" data-en="TCXO" data-zh="TCXO">TCXO</a></li>
+          <li><a href="category.html" data-en="Full finder" data-zh="完整篩選器">Full finder</a></li>
+        </ul>
+      </div>
+      <div class="c3">
+        <h5 data-en="Contact" data-zh="聯絡">Contact</h5>
+        <ul>
+          <li>sales@taisetcorp.com</li>
+          <li>+886-3-000-0000</li>
+          <li data-en="Taoyuan, Taiwan" data-zh="台灣 桃園">Taoyuan, Taiwan</li>
+        </ul>
+      </div>
+      <div class="c4">
+        <h5 data-en="Legal" data-zh="法務">Legal</h5>
+        <ul>
+          <li><a href="#" data-en="Privacy" data-zh="隱私">Privacy</a></li>
+          <li><a href="#" data-en="Terms" data-zh="條款">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fb">
+      <span data-en="© 2026 TAISET Technology Co., Ltd." data-zh="© 2026 太思科技股份有限公司">© 2026 TAISET Technology Co., Ltd.</span>
+      <span data-en="Catalog rev. 2026.2" data-zh="型錄 版次 2026.2">Catalog rev. 2026.2</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script src="assets/data.js?v=6"></script>
+<script src="assets/catalog.js?v=9"></script>
+</body>
+</html>
