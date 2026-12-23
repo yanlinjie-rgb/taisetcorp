@@ -1,0 +1,20 @@
+# TAISET API · Cloudflare Worker
+# 部署（拿到 token 后由脚本完成，或本机执行）：
+#   wrangler d1 create taiset            -> 把 database_id 填到下面
+#   wrangler d1 execute taiset --remote --file=./schema.sql
+#   wrangler secret put ADMIN_KEY
+#   wrangler deploy
+name = "taiset-api"
+main = "index.js"
+compatibility_date = "2025-01-01"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "taiset"
+# database_id = "<CREATE_WITH: wrangler d1 create taiset>"
+
+# 自定义域（zone taisetcorp.com 接入 Cloudflare 后）
+# [[routes]]
+# pattern = "api.taisetcorp.com"
+# zone_name = "taisetcorp.com"
