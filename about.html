@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About — TAISET Technology, Taoyuan Taiwan</title>
+<meta name="description" content="Founded in 2001, TAISET manufactures quartz crystals and frequency control components in Taoyuan, Taiwan. 120 million units per month.">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.intro{display:grid;grid-template-columns:repeat(12,1fr);border-left:1px solid var(--g2);border-bottom:1px solid var(--g2)}
+.intro > div{border-right:1px solid var(--g2);padding:30px 24px 34px}
+.intro .tx{grid-column:span 8;padding-left:0}
+.intro .tx p{font-size:15px;line-height:1.95;color:#2A2A26;max-width:44em;margin-bottom:16px}
+.intro .tx p.first{font-size:19px;line-height:1.7;letter-spacing:-.01em;color:var(--k)}
+.intro .kv{grid-column:span 4}
+.intro .kv .r{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--g2);font-size:12.5px;gap:12px}
+.intro .kv .r:last-child{border:0}
+.intro .kv .r span{color:var(--g4)}
+.intro .kv .r b{font-variant-numeric:tabular-nums;text-align:right}
+.tl{border-left:1px solid var(--g2)}
+.trow{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:1px solid var(--g2);position:relative}
+.trow > div{border-right:1px solid var(--g2);padding:20px}
+.trow .yr{grid-column:span 2;padding-left:0;font-size:24px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.trow .ev{grid-column:span 10;font-size:13px;color:#333;line-height:1.75;padding-top:26px}
+.trow.now .yr{color:var(--red)}
+.trow.now:before{content:"";position:absolute;left:-1px;top:0;bottom:0;width:3px;background:var(--red)}
+.mix{padding:0}
+.mrow{display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--g2)}
+.mrow:last-child{border:0}
+.mrow .mn{width:130px;font-size:12px;font-weight:700;flex:0 0 130px}
+.mrow .mb{flex:1;height:10px;background:var(--g1);position:relative}
+.mrow .mb i{position:absolute;left:0;top:0;bottom:0;background:var(--blue)}
+.mrow .mv{width:46px;text-align:right;font-size:11.5px;font-variant-numeric:tabular-nums;color:var(--g4);flex:0 0 46px}
+.vals{display:grid;grid-template-columns:repeat(3,1fr);border-left:1px solid var(--g2)}
+.val{border-right:1px solid var(--g2);border-bottom:1px solid var(--g2);padding:30px 22px}
+.val .vn{font-size:10px;font-weight:700;letter-spacing:.16em;color:var(--red);margin-bottom:18px;display:block}
+.val b{font-size:17px;font-weight:700;display:block;margin-bottom:8px;letter-spacing:-.01em}
+.val p{font-size:12.5px;color:var(--g4);line-height:1.8}
+@media(max-width:1024px){
+  .intro .tx,.intro .kv{grid-column:span 12;padding-left:18px}
+  .trow .yr{grid-column:span 12;padding:16px 18px 0;font-size:19px}
+  .trow .ev{grid-column:span 12;padding:4px 18px 16px}
+  .vals{grid-template-columns:1fr}
+  .mrow .mn{width:96px;flex:0 0 96px;font-size:11px}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a href="index.html" class="brand">
+      <img src="assets/taiset-logo.png" alt="TAISET">
+      <div class="sep"></div>
+      <div class="bt" data-en="Frequency Control<br>Components" data-zh="頻率控制元件<br>製造商">Frequency Control<br>Components</div>
+    </a>
+    <div class="hdr-right">
+      <nav class="nav">
+        <a href="products.html" data-en="Products" data-zh="產品">Products</a>
+        <a href="applications.html" data-en="Applications" data-zh="應用">Applications</a>
+        <a href="technology.html" data-en="Technology" data-zh="技術">Technology</a>
+        <a href="quality.html" data-en="Quality" data-zh="品質">Quality</a>
+        <a href="about.html" class="on" data-en="About" data-zh="關於">About</a>
+        <a href="contact.html" data-en="Contact" data-zh="聯絡">Contact</a>
+      </nav>
+      <div class="lang">
+        <button class="langbtn on" data-lang="en" onclick="setLang('en')">EN</button>
+        <button class="langbtn" data-lang="zh" onclick="setLang('zh')">繁</button>
+      </div>
+      <button class="burger" aria-label="menu"><span></span><span></span><span></span></button>
+      <a href="contact.html" class="hdr-cta" data-en="Get Quote" data-zh="詢價">Get Quote</a>
+    </div>
+  </div>
+</header>
+
+<div class="cr">
+  <div class="wrap">
+    <a href="index.html" data-en="Home" data-zh="首頁">Home</a><i>/</i><span data-en="About" data-zh="關於太思">About</span>
+  </div>
+</div>
+
+<div class="phead">
+  <div class="wrap">
+    <div class="phead-in">
+      <div class="idx">05</div>
+      <div class="tt">
+        <h1 data-en="About" data-zh="關於太思">About</h1>
+        <p data-en="A quarter century of doing one thing: making quartz vibrate at exactly the frequency it should." data-zh="二十五年只做一件事：讓石英以它該有的頻率精準振動。">A quarter century of doing one thing: making quartz vibrate at exactly the frequency it should.</p>
+      </div>
+      <div class="sd">
+        <b data-en="Headquarters" data-zh="總部">Headquarters</b>
+        <span data-en="Taoyuan City, Taiwan. Manufacturing, engineering and quality under one roof." data-zh="台灣桃園市。製造、工程與品質在同一屋簷下。">Taoyuan City, Taiwan. Manufacturing, engineering and quality under one roof.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap" style="padding-top:0">
+  <div class="shd" style="margin-top:28px">
+    <div class="num">01</div>
+    <div class="ttl"><h2 data-en="Who we are" data-zh="我們是誰">Who we are</h2></div>
+    <div class="aside" data-en="TAISET Technology Co., Ltd. — an independent Taiwanese frequency-control manufacturer, not a subsidiary of a larger group." data-zh="太思科技股份有限公司 —— 獨立的台灣頻率控制製造商，非大型集團子公司。">TAISET Technology Co., Ltd. — an independent Taiwanese frequency-control manufacturer, not a subsidiary of a larger group.</div>
+  </div>
+  <div class="intro">
+    <div class="tx">
+      <p class="first" data-en="We started in 2001 with a single grinding line and a contract to supply crystals to two Taiwanese motherboard makers. Twenty-five years later we still make only one category of product — and we still do the cutting, sealing and testing ourselves." data-zh="我們從 2001 年開始，只有一條研磨線，以及供應兩家台灣主機板廠晶體的合約。二十五年後，我們仍然只做一類產品 —— 而且仍然自己做切割、封裝與測試。">We started in 2001 with a single grinding line and a contract to supply crystals to two Taiwanese motherboard makers. Twenty-five years later we still make only one category of product — and we still do the cutting, sealing and testing ourselves.</p>
+      <p data-en="That focus is deliberate. Frequency control is a narrow discipline where the difference between a good part and a bad one is measured in parts per million — a difference you cannot inspect in, only design and process in. Staying narrow is what lets us hold ±5 ppm across a −55 to +125 °C range." data-zh="這份專注是刻意的。頻率控制是一門狹窄的學問，好零件與壞零件的差別以百萬分之一計 —— 這種差別無法靠檢驗篩出，只能靠設計與製程做進去。保持專注，是我們能在 −55 至 +125 °C 範圍內守住 ±5 ppm 的原因。">That focus is deliberate. Frequency control is a narrow discipline where the difference between a good part and a bad one is measured in parts per million — a difference you cannot inspect in, only design and process in. Staying narrow is what lets us hold ±5 ppm across a −55 to +125 °C range.</p>
+      <p data-en="We are not the largest supplier you will evaluate. We are usually the one that answers the email, sends the sample in two days, and can tell you which wafer lot your reel came from." data-zh="我們不會是您評估清單中規模最大的供應商。但我們通常是那個會回信、兩天內寄出樣品、並且能告訴您這捲料來自哪個晶圓批號的供應商。">We are not the largest supplier you will evaluate. We are usually the one that answers the email, sends the sample in two days, and can tell you which wafer lot your reel came from.</p>
+    </div>
+    <div class="kv">
+      <div class="r"><span data-en="Founded" data-zh="成立">Founded</span><b>2001</b></div>
+      <div class="r"><span data-en="Headquarters" data-zh="總部">Headquarters</span><b data-en="Taoyuan, Taiwan" data-zh="台灣 桃園">Taoyuan, Taiwan</b></div>
+      <div class="r"><span data-en="Employees" data-zh="員工">Employees</span><b>310</b></div>
+      <div class="r"><span data-en="Engineers" data-zh="工程師">Engineers</span><b>48</b></div>
+      <div class="r"><span data-en="Floor area" data-zh="廠房面積">Floor area</span><b>11,400 m²</b></div>
+      <div class="r"><span data-en="Capacity" data-zh="產能">Capacity</span><b data-en="120 M / month" data-zh="1.2 億顆 / 月">120 M / month</b></div>
+      <div class="r"><span data-en="Tightest tolerance" data-zh="最緊頻差">Tightest tolerance</span><b>&plusmn;5 ppm</b></div>
+      <div class="r"><span data-en="Export markets" data-zh="出口市場">Export markets</span><b>23</b></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="shd" style="margin-top:48px">
+    <div class="num">02</div>
+    <div class="ttl"><h2 data-en="Milestones" data-zh="發展沿革">Milestones</h2></div>
+    <div class="aside" data-en="The steps that changed what we could make, not the ones that looked good in a press release." data-zh="真正改變我們能做出什麼的節點，而不是新聞稿上看起來漂亮的那些。">The steps that changed what we could make, not the ones that looked good in a press release.</div>
+  </div>
+  <div class="tl">
+    <div class="trow"><div class="yr">2001</div><div class="ev" data-en="Company founded in Taoyuan with a single grinding and lapping line. First customers: two Taiwanese motherboard manufacturers." data-zh="於桃園成立，設有一條研磨與拋光線。首批客戶為兩家台灣主機板廠。">Company founded in Taoyuan with a single grinding and lapping line. First customers: two Taiwanese motherboard manufacturers.</div></div>
+    <div class="trow"><div class="yr">2006</div><div class="ev" data-en="In-house quartz bar cutting and angle control established. First 5032 SMD series released." data-zh="建立自有石英棒切割與角度控制能力。首款 5032 SMD 系列問世。">In-house quartz bar cutting and angle control established. First 5032 SMD series released.</div></div>
+    <div class="trow"><div class="yr">2011</div><div class="ev" data-en="Automated seam-sealing line commissioned. Package range extended down to 3225." data-zh="自動化縫焊產線啟用。封裝尺寸延伸至 3225。">Automated seam-sealing line commissioned. Package range extended down to 3225.</div></div>
+    <div class="trow"><div class="yr">2015</div><div class="ev" data-en="Automotive quality system certified (then TS 16949, now IATF 16949). First automotive programme in body control modules." data-zh="通過車用品質系統認證（當時為 TS 16949，現為 IATF 16949）。首個車用專案為車身控制模組。">Automotive quality system certified (then TS 16949, now IATF 16949). First automotive programme in body control modules.</div></div>
+    <div class="trow"><div class="yr">2018</div><div class="ev" data-en="TCXO product line introduced with per-unit compensation trimming. AEC-Q200 qualification for the TS-3225 and TS-5032 series." data-zh="推出 TCXO 產品線，採逐顆補償調校。TS-3225 與 TS-5032 系列通過 AEC-Q200 認證。">TCXO product line introduced with per-unit compensation trimming. AEC-Q200 qualification for the TS-3225 and TS-5032 series.</div></div>
+    <div class="trow"><div class="yr">2022</div><div class="ev" data-en="Cleanroom expansion completed. Monthly capacity reaches 100 million units." data-zh="無塵室擴建完成。月產能達一億顆。">Cleanroom expansion completed. Monthly capacity reaches 100 million units.</div></div>
+    <div class="trow"><div class="yr">2024</div><div class="ev" data-en="RTC module line launched, combining 32.768 kHz crystal and RTC IC in one package. 1612 ultra-small series released." data-zh="RTC 模組產線啟動，將 32.768 kHz 晶體與 RTC IC 整合於單一封裝。1612 超小尺寸系列推出。">RTC module line launched, combining 32.768 kHz crystal and RTC IC in one package. 1612 ultra-small series released.</div></div>
+    <div class="trow now"><div class="yr">2026</div><div class="ev" data-en="Three product families, 120 million units per month, exporting to 23 countries." data-zh="三大產品類目、月產能 1.2 億顆，出口 23 個國家。">Three product families, 120 million units per month, exporting to 23 countries.</div></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="shd" style="margin-top:48px">
+    <div class="num">03</div>
+    <div class="ttl"><h2 data-en="How we work" data-zh="我們的做法">How we work</h2></div>
+    <div class="aside" data-en="Three rules that decide most of the arguments inside this company." data-zh="三條規則，決定了這家公司內部大多數的爭論結果。">Three rules that decide most of the arguments inside this company.</div>
+  </div>
+  <div class="vals">
+    <div class="val">
+      <span class="vn">01</span>
+      <b data-en="Only frequency control" data-zh="只做頻率控制">Only frequency control</b>
+      <p data-en="We have declined opportunities to enter adjacent passive components four times. Every capability we add goes deeper into this one discipline, not wider across others." data-zh="我們四次婉拒進入相鄰被動元件領域的機會。每一項新增能力，都是往這門學問更深處走，而不是往旁邊擴張。">We have declined opportunities to enter adjacent passive components four times. Every capability we add goes deeper into this one discipline, not wider across others.</p>
+    </div>
+    <div class="val">
+      <span class="vn">02</span>
+      <b data-en="Data before promises" data-zh="數據先於承諾">Data before promises</b>
+      <p data-en="No specification is published until it has been measured over the full temperature range on production parts. If we have not measured it, we do not quote it." data-zh="任何規格在量產件上完成全溫域量測之前，都不會公布。沒量測過的，我們不報。">No specification is published until it has been measured over the full temperature range on production parts. If we have not measured it, we do not quote it.</p>
+    </div>
+    <div class="val">
+      <span class="vn">03</span>
+      <b data-en="Lead time is a spec" data-zh="交期也是規格">Lead time is a spec</b>
+      <p data-en="A part that arrives in week 15 does not help a programme that needs it in week 14. We quote 14 days because we hold inventory on standard frequencies, not because it sounds good." data-zh="第 15 週到貨的零件，對第 14 週就需要它的專案毫無幫助。我們報 14 天，是因為標準頻率有備庫，不是因為聽起來好。">A part that arrives in week 15 does not help a programme that needs it in week 14. We quote 14 days because we hold inventory on standard frequencies, not because it sounds good.</p>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="shd" style="margin-top:48px">
+    <div class="num">04</div>
+    <div class="ttl"><h2 data-en="Revenue by market" data-zh="營收市場分布">Revenue by market</h2></div>
+    <div class="aside" data-en="FY2025 actual. Automotive share has grown from 9 % in 2016 to 34 % today." data-zh="2025 年度實際值。車用占比自 2016 年的 9% 成長至今日的 34%。">FY2025 actual. Automotive share has grown from 9 % in 2016 to 34 % today.</div>
+  </div>
+  <div class="mix">
+    <div class="mrow"><span class="mn" data-en="Automotive" data-zh="車用">Automotive</span><span class="mb"><i style="width:34%"></i></span><span class="mv">34%</span></div>
+    <div class="mrow"><span class="mn" data-en="Industrial" data-zh="工業">Industrial</span><span class="mb"><i style="width:27%"></i></span><span class="mv">27%</span></div>
+    <div class="mrow"><span class="mn" data-en="Consumer" data-zh="消費">Consumer</span><span class="mb"><i style="width:18%"></i></span><span class="mv">18%</span></div>
+    <div class="mrow"><span class="mn" data-en="Networking" data-zh="網通">Networking</span><span class="mb"><i style="width:13%"></i></span><span class="mv">13%</span></div>
+    <div class="mrow"><span class="mn" data-en="IoT / other" data-zh="物聯網 / 其他">IoT / other</span><span class="mb"><i style="width:8%"></i></span><span class="mv">8%</span></div>
+  </div>
+</div>
+
+<div class="band" style="margin-top:48px">
+  <div class="wrap band-in">
+    <div class="l">
+      <h2 data-en="Want to visit the plant?" data-zh="想來廠參觀嗎？">Want to visit the plant?</h2>
+      <p data-en="Customers and prospective distributors are welcome in Taoyuan. We will walk you through the cutting room, the sealing line and the test floor — including the parts that failed." data-zh="歡迎客戶與潛在經銷商蒞臨桃園。我們會帶您走過切割室、封裝線與測試區 —— 包括那些沒通過的零件。">Customers and prospective distributors are welcome in Taoyuan. We will walk you through the cutting room, the sealing line and the test floor — including the parts that failed.</p>
+      <a href="contact.html" class="btn wt" data-en="Arrange a Visit" data-zh="安排參訪">Arrange a Visit</a>
+    </div>
+    <div class="r">
+      <div class="certl">
+        <div><b>2001</b><span data-en="Founded" data-zh="成立">Founded</span></div>
+        <div><b>310</b><span data-en="Employees" data-zh="員工">Employees</span></div>
+        <div><b>11,400 m²</b><span data-en="Facility" data-zh="廠房">Facility</span></div>
+        <div><b>23</b><span data-en="Export markets" data-zh="出口市場">Export markets</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div class="c1">
+        <img src="assets/taiset-logo.png" alt="TAISET">
+        <p data-en="TAISET Technology Co., Ltd. Quartz crystals, oscillators and frequency control components, manufactured in Taoyuan, Taiwan." data-zh="太思科技股份有限公司。於台灣桃園製造石英晶體、振盪器與頻率控制元件。">TAISET Technology Co., Ltd. Quartz crystals, oscillators and frequency control components, manufactured in Taoyuan, Taiwan.</p>
+      </div>
+      <div class="c2">
+        <h5 data-en="Products" data-zh="產品">Products</h5>
+        <ul>
+          <li><a href="category.html" data-en="Crystal Units" data-zh="石英晶體">Crystal Units</a></li>
+          <li><a href="category.html" data-en="Oscillators" data-zh="振盪器">Oscillators</a></li>
+          <li><a href="category.html" data-en="TCXO / VCXO" data-zh="TCXO / VCXO">TCXO / VCXO</a></li>
+          <li><a href="category.html" data-en="RTC Modules" data-zh="RTC 模組">RTC Modules</a></li>
+        </ul>
+      </div>
+      <div class="c3">
+        <h5 data-en="Contact" data-zh="聯絡">Contact</h5>
+        <ul>
+          <li>sales@taisetcorp.com</li>
+          <li>+886-3-000-0000</li>
+          <li data-en="Taoyuan, Taiwan" data-zh="台灣 桃園">Taoyuan, Taiwan</li>
+        </ul>
+      </div>
+      <div class="c4">
+        <h5 data-en="Legal" data-zh="法務">Legal</h5>
+        <ul>
+          <li><a href="#" data-en="Privacy" data-zh="隱私">Privacy</a></li>
+          <li><a href="#" data-en="Terms" data-zh="條款">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fb">
+      <span data-en="© 2026 TAISET Technology Co., Ltd." data-zh="© 2026 太思科技股份有限公司">© 2026 TAISET Technology Co., Ltd.</span>
+      <span data-en="Line card rev. 2026.1" data-zh="產品線卡 版次 2026.1">Line card rev. 2026.1</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>
