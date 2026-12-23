@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technology &amp; Design Resources — Crystal Circuit Design | TAISET</title>
+<meta name="description" content="Quartz crystal design guide: load capacitance matching, negative resistance verification, drive level, PCB layout. Glossary and downloadable technical documents.">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.step{display:grid;grid-template-columns:repeat(12,1fr);border-left:1px solid var(--g2);border-bottom:1px solid var(--g2)}
+.step > div{border-right:1px solid var(--g2);padding:24px 20px 26px}
+.step .sn{grid-column:span 1;padding-left:0;font-size:26px;font-weight:700;letter-spacing:-.04em;color:var(--g2);padding-top:20px}
+.step .sc{grid-column:span 7}
+.step .sc h3{font-size:19px;line-height:1.25;letter-spacing:-.015em;font-weight:700;margin-bottom:8px}
+.step .sc p{font-size:12.5px;color:var(--g4);line-height:1.8}
+.step .sx{grid-column:span 4}
+.formula{background:var(--g1);border:1px solid var(--g2);padding:14px 16px;font-family:"SF Mono",Consolas,monospace;font-size:12.5px;line-height:2;overflow-x:auto;white-space:nowrap}
+.formula em{font-style:normal;color:var(--red);font-weight:700}
+.step .sx .cap{font-size:10.5px;color:var(--g3);margin-top:8px;line-height:1.6}
+.gloss td:nth-child(2){color:#333;font-size:12.5px}
+.faq{border-left:1px solid var(--g2)}
+.fq{border-bottom:1px solid var(--g2);border-right:1px solid var(--g2)}
+.fq summary{padding:18px 22px;cursor:pointer;font-size:13.5px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:16px;list-style:none}
+.fq summary::-webkit-details-marker{display:none}
+.fq summary:after{content:"+";font-size:16px;font-weight:400;color:var(--red);flex:0 0 auto}
+.fq[open] summary:after{content:"−"}
+.fq .fa{padding:0 22px 20px;font-size:12.5px;color:var(--g4);line-height:1.85;max-width:60em}
+.fq[open] summary{background:var(--g1)}
+@media(max-width:1024px){
+  .step .sn{grid-column:span 12;padding:18px 18px 0;font-size:20px}
+  .step .sc{grid-column:span 12;padding:6px 18px 14px}
+  .step .sx{grid-column:span 12;padding:10px 18px 18px;border-top:1px solid var(--g2)}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a href="index.html" class="brand">
+      <img src="assets/taiset-logo.png" alt="TAISET">
+      <div class="sep"></div>
+      <div class="bt" data-en="Frequency Control<br>Components" data-zh="頻率控制元件<br>製造商">Frequency Control<br>Components</div>
+    </a>
+    <div class="hdr-right">
+      <nav class="nav">
+        <a href="products.html" data-en="Products" data-zh="產品">Products</a>
+        <a href="applications.html" data-en="Applications" data-zh="應用">Applications</a>
+        <a href="technology.html" class="on" data-en="Technology" data-zh="技術">Technology</a>
+        <a href="quality.html" data-en="Quality" data-zh="品質">Quality</a>
+        <a href="about.html" data-en="About" data-zh="關於">About</a>
+        <a href="contact.html" data-en="Contact" data-zh="聯絡">Contact</a>
+      </nav>
+      <div class="lang">
+        <button class="langbtn on" data-lang="en" onclick="setLang('en')">EN</button>
+        <button class="langbtn" data-lang="zh" onclick="setLang('zh')">繁</button>
+      </div>
+      <button class="burger" aria-label="menu"><span></span><span></span><span></span></button>
+      <a href="contact.html" class="hdr-cta" data-en="Get Quote" data-zh="詢價">Get Quote</a>
+    </div>
+  </div>
+</header>
+
+<div class="cr">
+  <div class="wrap">
+    <a href="index.html" data-en="Home" data-zh="首頁">Home</a><i>/</i><span data-en="Technology" data-zh="技術支援">Technology</span>
+  </div>
+</div>
+
+<div class="phead">
+  <div class="wrap">
+    <div class="phead-in">
+      <div class="idx">03</div>
+      <div class="tt">
+        <h1 data-en="Technology" data-zh="技術支援">Technology</h1>
+        <p data-en="Most crystal failures are not component failures — they are circuit design errors. This page covers the five checks we run before signing off any crystal circuit, plus the reference documents behind them." data-zh="大多數晶體失效並非元件問題，而是電路設計錯誤。本頁說明我們在確認任何晶體電路前必做的五項檢查，以及背後的參考文件。">Most crystal failures are not component failures — they are circuit design errors. This page covers the five checks we run before signing off any crystal circuit, plus the reference documents behind them.</p>
+      </div>
+      <div class="sd">
+        <b data-en="Support" data-zh="技術支援">Support</b>
+        <span data-en="FAE review of your schematic and layout is free of charge, typically returned within one working day." data-zh="FAE 免費審閱您的電路圖與佈局，通常於一個工作天內回覆。">FAE review of your schematic and layout is free of charge, typically returned within one working day.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap" style="padding-top:0">
+  <div class="shd" style="border-top:0;margin-top:28px">
+    <div class="num">01</div>
+    <div class="ttl"><h2 data-en="Five design checks" data-zh="五項設計檢查">Five design checks</h2></div>
+    <div class="aside" data-en="Run these in order. Skipping step three is the most common cause of field failures we investigate." data-zh="請依序執行。跳過第三步，是我們在現場失效分析中最常見的原因。">Run these in order. Skipping step three is the most common cause of field failures we investigate.</div>
+  </div>
+</div>
+
+<div class="wrap" style="padding-top:0;padding-bottom:0">
+  <div class="step">
+    <div class="sn">01</div>
+    <div class="sc">
+      <h3 data-en="Budget the frequency error" data-zh="編列頻率誤差預算">Budget the frequency error</h3>
+      <p data-en="Total error is the sum of tolerance, temperature drift, aging and load-capacitance mismatch. A ±10 ppm part in a ±10 ppm budget leaves nothing for temperature — plan for the worst-case sum, not the typical one." data-zh="總誤差為精度、溫度漂移、老化與負載電容失配之和。±10 ppm 的元件配 ±10 ppm 的預算，等於沒留溫度餘裕 —— 請以最壞情況相加，而非典型值。">Total error is the sum of tolerance, temperature drift, aging and load-capacitance mismatch. A ±10 ppm part in a ±10 ppm budget leaves nothing for temperature — plan for the worst-case sum, not the typical one.</p>
+    </div>
+    <div class="sx">
+      <div class="formula">ε_total = <em>±tol</em> + <em>±drift</em> + <em>±aging</em> + <em>±ΔCL</em></div>
+      <div class="cap" data-en="All terms in ppm. ΔCL term ≈ 3 ppm per 1 pF mismatch at 10 pF nominal." data-zh="各項單位為 ppm。在 10 pF 標稱下，每 1 pF 失配約造成 3 ppm 偏移。">All terms in ppm. ΔCL term ≈ 3 ppm per 1 pF mismatch at 10 pF nominal.</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="sn">02</div>
+    <div class="sc">
+      <h3 data-en="Match the load capacitance" data-zh="匹配負載電容">Match the load capacitance</h3>
+      <p data-en="The two external capacitors in series set the load the crystal sees, plus stray board capacitance. If your actual load differs from the specified CL, the frequency shifts by roughly 3 ppm per pF. Measure C_stray once per board design and write it down." data-zh="兩顆串聯的外部電容決定晶體所見的負載，再加上板級雜散電容。若實際負載與規格 CL 不同，頻率約每 pF 偏移 3 ppm。每種板型量測一次 C_stray 並記錄下來。">The two external capacitors in series set the load the crystal sees, plus stray board capacitance. If your actual load differs from the specified CL, the frequency shifts by roughly 3 ppm per pF. Measure C_stray once per board design and write it down.</p>
+    </div>
+    <div class="sx">
+      <div class="formula">C<sub>L</sub> = <em>(C1 · C2) / (C1 + C2)</em> + C<sub>stray</sub></div>
+      <div class="cap" data-en="For CL = 10 pF with 3 pF stray, C1 = C2 ≈ 14 pF. Round to the nearest E12 value and re-check." data-zh="若 CL = 10 pF、雜散 3 pF，則 C1 = C2 ≈ 14 pF。取最接近的 E12 值後重新核算。">For CL = 10 pF with 3 pF stray, C1 = C2 ≈ 14 pF. Round to the nearest E12 value and re-check.</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="sn">03</div>
+    <div class="sc">
+      <h3 data-en="Verify negative resistance" data-zh="驗證負性阻抗">Verify negative resistance</h3>
+      <p data-en="The oscillator circuit must present a negative resistance at least five times the crystal ESR, over the full temperature range and at the lowest supply voltage. Below that margin the circuit starts reliably on the bench and fails in the cold — which is exactly when you cannot debug it." data-zh="振盪電路在整個溫度範圍與最低供電電壓下，必須提供至少五倍晶體 ESR 的負性阻抗。低於此餘裕，電路會在實驗室正常起振、在低溫環境失效 —— 而那正是你無法除錯的時候。">The oscillator circuit must present a negative resistance at least five times the crystal ESR, over the full temperature range and at the lowest supply voltage. Below that margin the circuit starts reliably on the bench and fails in the cold — which is exactly when you cannot debug it.</p>
+    </div>
+    <div class="sx">
+      <div class="formula">| −R | ≥ <em>5 × ESR<sub>max</sub></em></div>
+      <div class="cap" data-en="Also check at Vdd −10 % and at the lowest operating temperature. Startup margin shrinks at both ends." data-zh="另需在 Vdd −10% 與最低工作溫度下檢查。兩端的起振餘裕都會縮小。">Also check at Vdd −10 % and at the lowest operating temperature. Startup margin shrinks at both ends.</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="sn">04</div>
+    <div class="sc">
+      <h3 data-en="Control the drive level" data-zh="控制驅動位準">Control the drive level</h3>
+      <p data-en="Too little drive gives a noisy, unstable start; too much ages the crystal and can crack the resonator. Tuning-fork parts are rated 0.1 – 1 µW, AT-cut parts 10 – 100 µW. Measure the actual drive rather than trusting the simulation." data-zh="驅動不足會造成起振雜訊與不穩；驅動過高則加速老化，甚至使共振器破裂。音叉元件額定 0.1 – 1 µW，AT-cut 元件 10 – 100 µW。請實測驅動位準，不要只信模擬。">Too little drive gives a noisy, unstable start; too much ages the crystal and can crack the resonator. Tuning-fork parts are rated 0.1 – 1 µW, AT-cut parts 10 – 100 µW. Measure the actual drive rather than trusting the simulation.</p>
+    </div>
+    <div class="sx">
+      <div class="formula">P = <em>I<sup>2</sup> · ESR</em> &nbsp;→&nbsp; 0.1–1 µW (fork)</div>
+      <div class="cap" data-en="Measure current through the crystal with a current probe, not the oscillator output." data-zh="以電流探棒量測流經晶體的電流，而非振盪器輸出。">Measure current through the crystal with a current probe, not the oscillator output.</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="sn">05</div>
+    <div class="sc">
+      <h3 data-en="Keep the layout quiet" data-zh="保持佈局安靜">Keep the layout quiet</h3>
+      <p data-en="Guard the crystal traces, keep them short and away from switching nodes, and never route them under the MCU. Place the load capacitors on the same side as the crystal with a solid ground reference underneath. A crystal that picks up 50 mV of switching noise behaves like a part with 20 ppm of extra jitter." data-zh="為晶體走線加護環、縮短長度並遠離開關節點，絕不從 MCU 下方穿越。負載電容與晶體同面配置，下方需有完整接地參考。一顆收到 50 mV 開關雜訊的晶體，行為等同多出 20 ppm 抖動的元件。">Guard the crystal traces, keep them short and away from switching nodes, and never route them under the MCU. Place the load capacitors on the same side as the crystal with a solid ground reference underneath. A crystal that picks up 50 mV of switching noise behaves like a part with 20 ppm of extra jitter.</p>
+    </div>
+    <div class="sx">
+      <div class="cap" style="margin-top:0" data-en="Layout checklist: guard ring tied to quiet ground · no trace under MCU · capacitors on component side · no via inside the loop · keep 3 mm from DC-DC inductors." data-zh="佈局檢查清單：護環接至安靜地 · 不走線於 MCU 下方 · 電容同面配置 · 迴路內不打過孔 · 與 DC-DC 電感保持 3 mm。">Layout checklist: guard ring tied to quiet ground · no trace under MCU · capacitors on component side · no via inside the loop · keep 3 mm from DC-DC inductors.</div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap" style="padding-top:0">
+  <div class="shd" style="margin-top:48px">
+    <div class="num">02</div>
+    <div class="ttl"><h2 data-en="Glossary" data-zh="技術術語">Glossary</h2></div>
+    <div class="aside" data-en="The twelve terms that appear on every datasheet, explained in one line each." data-zh="每份規格書都會出現的十二個術語，各以一句話說明。">The twelve terms that appear on every datasheet, explained in one line each.</div>
+  </div>
+  <div class="tw" style="border-left:0">
+    <table class="t compact gloss">
+      <thead><tr>
+        <th style="width:170px" data-en="Term" data-zh="術語">Term</th>
+        <th data-en="Meaning" data-zh="說明">Meaning</th>
+        <th style="width:180px" data-en="Typical value" data-zh="典型值">Typical value</th>
+      </tr></thead>
+      <tbody>
+        <tr><td>ppm</td><td data-en="Parts per million. 1 ppm at 26 MHz = 26 Hz of error; in time terms, 1 ppm = 0.086 s per day." data-zh="百萬分之一。26 MHz 下 1 ppm = 26 Hz 誤差；換算時間，1 ppm = 每天 0.086 秒。">Parts per million. 1 ppm at 26 MHz = 26 Hz of error; in time terms, 1 ppm = 0.086 s per day.</td><td>—</td></tr>
+        <tr><td>f_tol</td><td data-en="Frequency tolerance: deviation from nominal at 25 °C, before temperature effects." data-zh="頻率精度：25 °C 下偏離標稱值的量，不含溫度效應。">Frequency tolerance: deviation from nominal at 25 °C, before temperature effects.</td><td>±8 ~ ±30 ppm</td></tr>
+        <tr><td>f_sta</td><td data-en="Frequency stability: additional deviation across the operating temperature range, referenced to 25 °C." data-zh="頻率穩定度：在工作溫度範圍內額外偏移量，以 25 °C 為基準。">Frequency stability: additional deviation across the operating temperature range, referenced to 25 °C.</td><td>±10 ~ ±30 ppm</td></tr>
+        <tr><td>C_L</td><td data-en="Load capacitance: the capacitive load the crystal is trimmed for. Mismatch shifts frequency." data-zh="負載電容：晶體調校時所對應的電容負載。失配會造成頻率偏移。">Load capacitance: the capacitive load the crystal is trimmed for. Mismatch shifts frequency.</td><td>7 / 10 / 12.5 pF</td></tr>
+        <tr><td>ESR</td><td data-en="Equivalent series resistance: the crystal's loss at resonance. Lower is easier to oscillate." data-zh="等效串聯電阻：晶體在共振時的損耗。越低越容易起振。">Equivalent series resistance: the crystal's loss at resonance. Lower is easier to oscillate.</td><td>40 ~ 60 Ω (MHz)</td></tr>
+        <tr><td>C₀</td><td data-en="Shunt capacitance: parasitic capacitance across the electrodes, parallel to the motional branch." data-zh="並聯電容：電極間的寄生電容，與動態支路並聯。">Shunt capacitance: parasitic capacitance across the electrodes, parallel to the motional branch.</td><td>1.5 ~ 3 pF</td></tr>
+        <tr><td>D_L</td><td data-en="Drive level: power dissipated in the crystal. Excess drive accelerates aging." data-zh="驅動位準：晶體消耗的功率。驅動過高會加速老化。">Drive level: power dissipated in the crystal. Excess drive accelerates aging.</td><td>10 ~ 100 µW</td></tr>
+        <tr><td data-en="Negative resistance" data-zh="負性阻抗">Negative resistance</td><td data-en="The energy the oscillator circuit supplies to sustain resonance. Must exceed 5× ESR." data-zh="振盪電路為維持共振所提供的能量。必須大於 5 倍 ESR。">The energy the oscillator circuit supplies to sustain resonance. Must exceed 5× ESR.</td><td>≥ 5 × ESR</td></tr>
+        <tr><td data-en="Pullability" data-zh="牽引度">Pullability</td><td data-en="How far the frequency can be shifted by changing load capacitance — critical for VCXO and trimming." data-zh="透過改變負載電容可偏移的頻率範圍 —— 對 VCXO 與微調至關重要。">How far the frequency can be shifted by changing load capacitance — critical for VCXO and trimming.</td><td>10 ~ 50 ppm/pF</td></tr>
+        <tr><td data-en="Aging" data-zh="老化">Aging</td><td data-en="Slow frequency drift over time from contamination and stress relief. Worst in the first year." data-zh="因污染與應力釋放造成的長期緩慢頻率漂移，第一年最明顯。">Slow frequency drift over time from contamination and stress relief. Worst in the first year.</td><td>±1 ~ ±3 ppm/yr</td></tr>
+        <tr><td data-en="Jitter" data-zh="抖動">Jitter</td><td data-en="Short-term phase variation, dominated by the oscillator circuit rather than the crystal." data-zh="短期相位變動，主要由振盪電路而非晶體決定。">Short-term phase variation, dominated by the oscillator circuit rather than the crystal.</td><td>&lt; 1 ps RMS</td></tr>
+        <tr><td data-en="Q factor" data-zh="品質因子">Q factor</td><td data-en="Sharpness of resonance. Higher Q means lower phase noise but slower startup." data-zh="共振尖銳度。Q 越高相位雜訊越低，但起振越慢。">Sharpness of resonance. Higher Q means lower phase noise but slower startup.</td><td>10k ~ 100k</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="shd" style="margin-top:48px">
+    <div class="num">03</div>
+    <div class="ttl"><h2 data-en="Questions we get weekly" data-zh="每週都會被問的問題">Questions we get weekly</h2></div>
+    <div class="aside" data-en="If your question is not here, send it — we add real customer questions to this list." data-zh="如果這裡沒有你的問題，請寄給我們 —— 我們會把真實客戶問題補進這個清單。">If your question is not here, send it — we add real customer questions to this list.</div>
+  </div>
+  <div class="faq">
+    <details class="fq">
+      <summary data-en="Why is 32.768 kHz the standard for timekeeping?" data-zh="為什麼計時標準是 32.768 kHz？">Why is 32.768 kHz the standard for timekeeping?</summary>
+      <div class="fa" data-en="32,768 = 2¹⁵. Fifteen successive divide-by-two stages produce exactly 1 Hz, which is why the RTC divider chain is trivial and always accurate. Any other frequency would need a fractional divider." data-zh="32,768 = 2¹⁵。經過十五級二分頻正好得到 1 Hz，因此 RTC 的分頻鏈極為簡單且永遠精確。其他頻率則需要分數分頻器。">32,768 = 2¹⁵. Fifteen successive divide-by-two stages produce exactly 1 Hz, which is why the RTC divider chain is trivial and always accurate. Any other frequency would need a fractional divider.</div>
+    </details>
+    <details class="fq">
+      <summary data-en="How much time does 20 ppm actually cost me?" data-zh="20 ppm 到底會造成多少時間誤差？">How much time does 20 ppm actually cost me?</summary>
+      <div class="fa" data-en="20 ppm is 0.0864 s/day × 20 = about 1.7 seconds per day, or 52 seconds per month. Over a year that is roughly 10.5 minutes. For a metering application that is a billable discrepancy; for a wearable it is acceptable." data-zh="20 ppm 為 0.0864 秒/天 × 20 ≈ 每天 1.7 秒，每月約 52 秒，一年約 10.5 分鐘。對表計應用而言這是可計費的誤差；對穿戴裝置則可接受。">20 ppm is 0.0864 s/day × 20 = about 1.7 seconds per day, or 52 seconds per month. Over a year that is roughly 10.5 minutes. For a metering application that is a billable discrepancy; for a wearable it is acceptable.</div>
+    </details>
+    <details class="fq">
+      <summary data-en="Why did my frequency shift after reflow soldering?" data-zh="為什麼回焊後頻率會偏移？">Why did my frequency shift after reflow soldering?</summary>
+      <div class="fa" data-en="Two causes. First, thermal stress can shift the blank slightly — usually less than 2 ppm and recoverable. Second, and more common, residual flux changes the stray capacitance around the pads, which changes the effective load by 1–2 pF. Clean the board and re-measure before blaming the part." data-zh="兩個原因。第一，熱應力可能使晶片輕微偏移，通常小於 2 ppm 且可回復。第二，也更常見：助焊劑殘留改變了焊盤周邊的雜散電容，使有效負載變化 1–2 pF。先清洗板子再量測，再來判斷是否為元件問題。">Two causes. First, thermal stress can shift the blank slightly — usually less than 2 ppm and recoverable. Second, and more common, residual flux changes the stray capacitance around the pads, which changes the effective load by 1–2 pF. Clean the board and re-measure before blaming the part.</div>
+    </details>
+    <details class="fq">
+      <summary data-en="What is the real difference between industrial and automotive grade?" data-zh="工業級與車規等級的真正差別是什麼？">What is the real difference between industrial and automotive grade?</summary>
+      <div class="fa" data-en="Three things. Test coverage (AEC-Q200 adds 1,000-hour high-temperature operating life and full thermal shock), documentation (PPAP, FMEA, change notification), and the manufacturing line itself — automotive parts must come from an IATF 16949 audited line with lot traceability. The crystal inside may be identical; the evidence around it is not." data-zh="三件事：測試涵蓋範圍（AEC-Q200 增加 1,000 小時高溫工作壽命與完整熱衝擊）、文件（PPAP、FMEA、變更通知），以及產線本身 —— 車規件必須來自經 IATF 16949 稽核、具批號追溯的產線。裡面的晶體可能完全相同，但圍繞它的證據不同。">Three things. Test coverage (AEC-Q200 adds 1,000-hour high-temperature operating life and full thermal shock), documentation (PPAP, FMEA, change notification), and the manufacturing line itself — automotive parts must come from an IATF 16949 audited line with lot traceability. The crystal inside may be identical; the evidence around it is not.</div>
+    </details>
+    <details class="fq">
+      <summary data-en="Can I replace a crystal with a packaged oscillator?" data-zh="可以用封裝振盪器取代晶體嗎？">Can I replace a crystal with a packaged oscillator?</summary>
+      <div class="fa" data-en="Usually yes, and it removes the negative-resistance and load-matching risk entirely. The trade-offs are cost (typically 4–8× a crystal) and footprint. For low-volume or high-reliability designs the oscillator is often the cheaper decision once engineering time is counted." data-zh="通常可以，且能完全消除負性阻抗與負載匹配的風險。代價是成本（通常為晶體的 4–8 倍）與尺寸。對低量或高可靠設計而言，把工程時間算進去，振盪器往往才是更便宜的選擇。">Usually yes, and it removes the negative-resistance and load-matching risk entirely. The trade-offs are cost (typically 4–8× a crystal) and footprint. For low-volume or high-reliability designs the oscillator is often the cheaper decision once engineering time is counted.</div>
+    </details>
+  </div>
+</div>
+
+<div class="sec" style="margin-top:56px">
+  <div class="wrap sec-pad">
+    <div class="shd">
+      <div class="num">04</div>
+      <div class="ttl"><h2 data-en="Reference documents" data-zh="參考文件">Reference documents</h2></div>
+      <div class="aside" data-en="Public documents. NDA material such as full reliability reports and process flow is available on request." data-zh="公開文件。完整可靠度報告與製程流程等需簽署保密協定後提供。">Public documents. NDA material such as full reliability reports and process flow is available on request.</div>
+    </div>
+    <div class="g12">
+      <a href="#" class="s4" style="padding:24px">
+        <span class="lbl" style="color:var(--red)">PDF</span>
+        <b style="display:block;font-size:14px;margin:10px 0 6px" data-en="Crystal Circuit Design Guide" data-zh="晶體電路設計指南">Crystal Circuit Design Guide</b>
+        <span style="font-size:11.5px;color:var(--g3)" data-en="28 pages · load matching, negative resistance, layout" data-zh="28 頁 · 負載匹配、負性阻抗、佈局">28 pages · load matching, negative resistance, layout</span>
+      </a>
+      <a href="#" class="s4" style="padding:24px">
+        <span class="lbl" style="color:var(--red)">PDF</span>
+        <b style="display:block;font-size:14px;margin:10px 0 6px" data-en="Soldering &amp; Handling Guide" data-zh="焊接與處理指南">Soldering &amp; Handling Guide</b>
+        <span style="font-size:11.5px;color:var(--g3)" data-en="12 pages · reflow profile, MSL, ESD" data-zh="12 頁 · 回焊曲線、MSL、ESD">12 pages · reflow profile, MSL, ESD</span>
+      </a>
+      <a href="#" class="s4" style="padding:24px">
+        <span class="lbl" style="color:var(--red)">XLS</span>
+        <b style="display:block;font-size:14px;margin:10px 0 6px" data-en="Cross Reference List" data-zh="跨廠對照表">Cross Reference List</b>
+        <span style="font-size:11.5px;color:var(--g3)" data-en="Competitor part number mapping" data-zh="競品料號對應表">Competitor part number mapping</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div class="c1">
+        <img src="assets/taiset-logo.png" alt="TAISET">
+        <p data-en="TAISET Technology Co., Ltd. Quartz crystals, oscillators and frequency control components, manufactured in Taoyuan, Taiwan." data-zh="太思科技股份有限公司。於台灣桃園製造石英晶體、振盪器與頻率控制元件。">TAISET Technology Co., Ltd. Quartz crystals, oscillators and frequency control components, manufactured in Taoyuan, Taiwan.</p>
+      </div>
+      <div class="c2">
+        <h5 data-en="Products" data-zh="產品">Products</h5>
+        <ul>
+          <li><a href="category.html" data-en="Crystal Units" data-zh="石英晶體">Crystal Units</a></li>
+          <li><a href="category.html" data-en="Oscillators" data-zh="振盪器">Oscillators</a></li>
+          <li><a href="category.html" data-en="TCXO / VCXO" data-zh="TCXO / VCXO">TCXO / VCXO</a></li>
+          <li><a href="category.html" data-en="RTC Modules" data-zh="RTC 模組">RTC Modules</a></li>
+        </ul>
+      </div>
+      <div class="c3">
+        <h5 data-en="Contact" data-zh="聯絡">Contact</h5>
+        <ul>
+          <li>sales@taisetcorp.com</li>
+          <li>+886-3-000-0000</li>
+          <li data-en="Taoyuan, Taiwan" data-zh="台灣 桃園">Taoyuan, Taiwan</li>
+        </ul>
+      </div>
+      <div class="c4">
+        <h5 data-en="Legal" data-zh="法務">Legal</h5>
+        <ul>
+          <li><a href="#" data-en="Privacy" data-zh="隱私">Privacy</a></li>
+          <li><a href="#" data-en="Terms" data-zh="條款">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fb">
+      <span data-en="© 2026 TAISET Technology Co., Ltd." data-zh="© 2026 太思科技股份有限公司">© 2026 TAISET Technology Co., Ltd.</span>
+      <span data-en="Line card rev. 2026.1" data-zh="產品線卡 版次 2026.1">Line card rev. 2026.1</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>
